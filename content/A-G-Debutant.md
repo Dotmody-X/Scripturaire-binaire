@@ -83,7 +83,7 @@ Pour ceux qui souhaitent se lancer, plusieurs ressources sont disponibles. Les l
 
 Pour démarrer, des projets simples sont idéaux : créer des motifs génératifs en jouant avec des formes géométriques ou explorer les interactions utilisateur avec **p5.js**.
 
-[![https://openprocessing.org/sketch/1297448](/images/AG/openprocecing.png)](https://openprocessing.org/sketch/1297448)
+[![https://openprocessing.org/sketch/1297448](/images/AG/openprocecing.jpg)](https://openprocessing.org/sketch/1297448)
 _© Clouds - Casey Reas_
 
 <br>

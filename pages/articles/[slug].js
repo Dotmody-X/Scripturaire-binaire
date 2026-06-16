@@ -1,8 +1,8 @@
 import { getAllPostSlugs, getPostData } from "../../lib/posts";
+import { siteConfig, absoluteUrl } from "../../lib/site";
 import Head from "next/head";
 import Link from "next/link";
 import styles from "../../styles/Article.module.css";
-import { useEffect } from "react";
 
 export async function getStaticPaths() {
   const paths = getAllPostSlugs();
@@ -22,19 +22,32 @@ export async function getStaticProps({ params }) {
 }
 
 export default function Article({ postData }) {
-  // Utiliser useEffect pour modifier les liens dynamiquement
-  useEffect(() => {
-    const links = document.querySelectorAll("article a");
-    links.forEach((link) => {
-      link.setAttribute("target", "_blank");
-      link.setAttribute("rel", "noopener noreferrer");
-    });
-  }, []);
+  // Les liens externes sont déjà gérés côté Markdown (remark-external-links).
+  const pageTitle = `${postData.title} — ${siteConfig.name}`;
+  const description = postData.excerpt || siteConfig.description;
+  const pageUrl = absoluteUrl(`/articles/${postData.slug}`);
+  const imageUrl = postData.image ? absoluteUrl(postData.image) : undefined;
 
   return (
     <div>
       <Head>
-        <title>{postData.title}</title>
+        <title>{pageTitle}</title>
+        <meta name="description" content={description} />
+        <link rel="canonical" href={pageUrl} />
+
+        {/* Open Graph */}
+        <meta property="og:type" content="article" />
+        <meta property="og:title" content={postData.title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={pageUrl} />
+        <meta property="og:locale" content={siteConfig.locale} />
+        {imageUrl && <meta property="og:image" content={imageUrl} />}
+
+        {/* Twitter Card */}
+        <meta name="twitter:card" content={imageUrl ? "summary_large_image" : "summary"} />
+        <meta name="twitter:title" content={postData.title} />
+        <meta name="twitter:description" content={description} />
+        {imageUrl && <meta name="twitter:image" content={imageUrl} />}
       </Head>
 
       {/* Conteneur pour le titre et le fil d'Ariane */}

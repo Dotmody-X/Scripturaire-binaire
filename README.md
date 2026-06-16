@@ -1,40 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+# Scripturaire-Binaire
 
-## Getting Started
+Blog personnel sur **l'art génératif et la création par le code** : des articles de fond (classés par catégories) et une galerie d'**expérimentations interactives** réalisées en JavaScript / p5.js.
 
-First, run the development server:
+🔗 En ligne : https://scripturaire-binaire.vercel.app
+
+## Stack technique
+
+- [Next.js 15](https://nextjs.org) (Pages Router) en génération statique
+- Contenu rédigé en **Markdown** (`/content`), métadonnées via [gray-matter](https://github.com/jonschlinkert/gray-matter)
+- Conversion Markdown → HTML avec [remark](https://github.com/remarkjs/remark) (`remark-gfm`, `remark-external-links`, `remark-html`)
+- Déploiement sur [Vercel](https://vercel.com)
+
+## Démarrer en local
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Le site est disponible sur http://localhost:3000.
 
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
+## Scripts
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.js`.
+| Commande        | Description                      |
+| --------------- | -------------------------------- |
+| `npm run dev`   | Serveur de développement         |
+| `npm run build` | Build de production              |
+| `npm run start` | Sert le build de production      |
+| `npm run lint`  | Analyse statique (ESLint / Next) |
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
+## Structure du projet
 
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+content/                 Articles en Markdown (1 fichier = 1 article)
+lib/posts.js             Lecture / tri des articles, rendu Markdown
+lib/site.js              Configuration globale (SEO, RSS, sitemap)
+pages/index.js           Page d'accueil : liste, recherche, filtres
+pages/articles/[slug].js Page d'un article
+pages/experimentations/  Galerie + page de détail des expérimentations
+pages/rss.xml.js         Flux RSS généré dynamiquement
+pages/sitemap.xml.js     Sitemap généré dynamiquement
+public/                  Images, polices et démos interactives (p5.js)
+styles/                  CSS global + modules
+```
 
-## Learn More
+## Ajouter un article
 
-To learn more about Next.js, take a look at the following resources:
+Créer un fichier `content/mon-article.md` avec ce frontmatter :
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
+```markdown
+---
+title: "Titre de l'article"
+image: "/images/dossier/cover.jpg"
+date: "31-12-2024"        # format JJ-MM-AAAA
+excerpt: "Résumé court affiché sur la page d'accueil."
+category: "art génératif" # doit correspondre à une catégorie existante
+author: "Nathan Gillet"
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Contenu de l'article en Markdown…
+```
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+L'article apparaît automatiquement sur la page d'accueil, trié par date.

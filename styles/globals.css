@@ -1,19 +1,13 @@
+/*
+ * L'interface (bordures blanches, survols sombres, accent vert) est conçue
+ * pour un fond sombre. On assume donc un thème sombre cohérent au lieu de
+ * dépendre de prefers-color-scheme, qui était mal configuré auparavant
+ * (les variantes "dark" et "light" appliquaient les mêmes couleurs sombres).
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-@media (prefers-color-scheme: light) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --accent: #0b854e;
 }
 
 /* Importation des polices locales */

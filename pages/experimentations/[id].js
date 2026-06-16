@@ -18,17 +18,17 @@ export default function Projet() {
     },
     visuelive: {
       titre: 'Visuel Live',
-      description: 'Projet qui dessine des courbe sonore en fonction de l environement.',
+      description: "Projet qui dessine des courbes sonores en fonction de l'environnement.",
       script: '/visuelive/index.html', // Chemin vers ton fichier HTML
     },
     visuevolutif: {
       titre: 'Visuel Evolutif',
-      description: 'Visuel complètement personalisable',
+      description: 'Visuel entièrement personnalisable.',
       script: '/visuevolutif/index.html', // Chemin vers ton fichier HTML
     },
     typodance: {
       titre: 'Typo Dansante',
-      description: 'Mot personalisable au mouvement de la musique',
+      description: 'Mot personnalisable qui réagit au mouvement de la musique.',
       script: '/typodance/index.html', // Chemin vers ton fichier HTML
     },
     fractal: {
@@ -54,6 +54,8 @@ export default function Projet() {
       {projet.script && (
         <iframe
           src={projet.script}
+          title={projet.titre}
+          loading="lazy"
           style={{
             width: '100%',
             height: '500px',

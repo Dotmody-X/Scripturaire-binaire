@@ -35,7 +35,7 @@ Les œuvres de Florian Zumbrunn, comme celles de sa série “Scents of Summer�
 
 <br>
 
-![Scents of Summer - Florian Zumbrunn](/images/zumbrunn/Scents%20of%20Summer.png)
+![Scents of Summer - Florian Zumbrunn](/images/zumbrunn/scents-of-summer.jpg)
 _© Scents of Summer - Florian Zumbrunn_
 
 <br>
@@ -44,7 +44,7 @@ La dimension sensorielle de ses œuvres est impressionnante. Chaque tableau gén
 
 <br>
 
-![Brise d’Automne - Florian Zumbrunn](/images/zumbrunn/Brise%20d’Automne.png)
+![Brise d’Automne - Florian Zumbrunn](/images/zumbrunn/brise-automne.jpg)
 _© Brise d’Automne - Florian Zumbrunn_
 
 <br>

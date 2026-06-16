@@ -1,8 +1,24 @@
-import Link from "next/link"; 
+import Link from "next/link";
 import { useState } from "react";
 import Head from "next/head";
 import styles from "@/styles/Home.module.css";
 import { getSortedPostsData } from "../lib/posts";
+import { siteConfig, absoluteUrl } from "../lib/site";
+
+const CATEGORIES = [
+  "all",
+  "algorithmes créatifs",
+  "art génératif",
+  "audio-visuel & génératif",
+  "code & esthétique",
+  "créations interactives",
+  "données & visualisation",
+  "expositions & évènements",
+  "IA & art",
+  "outils & technologies",
+  "portraits d'artistes",
+  "ressources & inspirations",
+];
 
 // Fonction pour récupérer les données des articles
 export async function getStaticProps() {
@@ -19,23 +35,34 @@ export default function Home({ allPostsData }) {
   const [selectedCategory, setSelectedCategory] = useState("all"); // Catégorie sélectionnée
   const [searchQuery, setSearchQuery] = useState(""); // Texte de recherche
 
-  // Gestion du filtrage par catégorie
+  // Gestion du filtrage par catégorie et par recherche (champs facultatifs sécurisés)
+  const query = searchQuery.trim().toLowerCase();
   const filteredPosts = allPostsData.filter((post) => {
     const matchesCategory =
       selectedCategory === "all" || post.category === selectedCategory;
-    const matchesSearch =
-      post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      post.excerpt.toLowerCase().includes(searchQuery.toLowerCase());
+    const haystack = `${post.title || ""} ${post.excerpt || ""}`.toLowerCase();
+    const matchesSearch = query === "" || haystack.includes(query);
     return matchesCategory && matchesSearch;
   });
 
   return (
     <div className={styles.container}>
       <Head>
-        <title>Scripturaire-Binaire</title>
-        <meta
-          name="description"
-          content="Un blog sur l'art génératif et la création par le code"
+        <title>{siteConfig.name}</title>
+        <meta name="description" content={siteConfig.description} />
+        <link rel="canonical" href={siteConfig.url} />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content={siteConfig.name} />
+        <meta property="og:description" content={siteConfig.description} />
+        <meta property="og:url" content={siteConfig.url} />
+        <meta property="og:locale" content={siteConfig.locale} />
+        <meta property="og:image" content={absoluteUrl("/images/AG/couv1.png")} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <link
+          rel="alternate"
+          type="application/rss+xml"
+          title={`${siteConfig.name} — flux RSS`}
+          href="/rss.xml"
         />
       </Head>
 
@@ -43,8 +70,12 @@ export default function Home({ allPostsData }) {
       <header className={styles.header}>
         <h1 className={styles.title}>Scripturaire-Binaire</h1>
         <div className={styles.searchContainer}>
+          <label htmlFor="search" className={styles.srOnly}>
+            Rechercher un article
+          </label>
           <input
-            type="text"
+            id="search"
+            type="search"
             placeholder="Rechercher..."
             className={styles.searchInput}
             value={searchQuery}
@@ -60,28 +91,18 @@ export default function Home({ allPostsData }) {
             <h3>Catégories</h3>
             <div className={styles.underline}></div>
             <ul>
-              {[
-                "all",
-                "algorithmes créatifs",
-                "art génératif",
-                "audio-visuel & génératif",
-                "code & esthétique",
-                "créations interactives",
-                "données & visualisation",
-                "expositions & évènements",
-                "IA & art",
-                "outils & technologies",
-                "portraits d'artistes",
-                "ressources & inspirations",
-              ].map((category) => (
-                <li
-                  key={category}
-                  className={
-                    selectedCategory === category ? styles.activeCategory : ""
-                  }
-                  onClick={() => setSelectedCategory(category)}
-                >
-                  {category}
+              {CATEGORIES.map((category) => (
+                <li key={category}>
+                  <button
+                    type="button"
+                    className={`${styles.categoryButton} ${
+                      selectedCategory === category ? styles.activeCategory : ""
+                    }`}
+                    aria-pressed={selectedCategory === category}
+                    onClick={() => setSelectedCategory(category)}
+                  >
+                    {category}
+                  </button>
                 </li>
               ))}
               {/* Ajoute le lien pour Expérimentations */}

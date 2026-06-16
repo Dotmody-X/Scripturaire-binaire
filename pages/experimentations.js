@@ -39,7 +39,7 @@ export default function Experimentations() {
     <div className="container">
       <h1>Mes Expérimentations</h1>
       <p>
-        Mes projets de code inspiré ou lié à la musique, avec des projtes
+        Mes projets de code inspirés ou liés à la musique : des projets
         interactifs liés au son, ou au code génératif.
       </p>
       <div className="grid">
